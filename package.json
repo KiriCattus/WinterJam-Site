@@ -46,15 +46,7 @@
 		"flowbite-svelte": "^0.47.0",
 		"flowbite-svelte-icons": "^1.0.0",
 		"human-format": "^1.2.0",
-		"@tsparticles/slim": "4.6.0",
-		"@tsparticles/svelte": "4.6.0"
-	},
-	"allowScripts": {
-		"@sveltejs/kit@1.30.4": true,
-		"@tsparticles/engine@4.6.0": true,
-		"esbuild@0.18.20": true,
-		"esbuild@0.17.19": true,
-		"sharp@0.33.5": true,
-		"workerd@1.20250214.0": true
+		"svelte-particles": "^2.12.0",
+		"tsparticles-slim": "^2.12.0"
 	}
 }
