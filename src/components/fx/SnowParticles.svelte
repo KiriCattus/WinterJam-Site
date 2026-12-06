@@ -1,14 +1,22 @@
-<script lang="ts">
-	import Particles from 'svelte-particles';
-	import type { Engine, ISourceOptions } from 'tsparticles-engine';
-	import { loadSlim } from 'tsparticles-slim';
+<script context="module" lang="ts">
+	import { initParticlesEngine } from '@tsparticles/svelte';
+	import type { Engine } from '@tsparticles/engine';
+	import { loadSlim } from '@tsparticles/slim';
 
+	const initializeParticles = (engine: Engine) => loadSlim(engine);
+</script>
+
+<script lang="ts">
+	import Particles from '@tsparticles/svelte';
+	import type { ISourceOptions } from '@tsparticles/engine';
 	import classNames from 'classnames';
+	import { onMount } from 'svelte';
 
 	let className = '';
 	export { className as class };
 
 	export let animate = true;
+	let particlesReady = false;
 
 	export let particlesConfig: ISourceOptions = {
 		fullScreen: {
@@ -27,12 +35,6 @@
 			},
 			move: animate
 				? {
-						attract: {
-							rotate: {
-								x: 600,
-								y: 1200
-							}
-						},
 						direction: 'bottom',
 						enable: true,
 						outModes: {
@@ -81,12 +83,20 @@
 		}
 	};
 
-	let particlesInit = async (engine: Engine) => {
-		// you can use main to customize the tsParticles instance adding presets or custom shapes
-		// this loads the tsparticles package bundle, it's the easiest method for getting everything ready
-		// starting from v2 you can add only the features you need reducing the bundle size
-		//await loadFull(engine);
-		await loadSlim(engine);
-	};
+	onMount(() => {
+		void initParticlesEngine(initializeParticles)
+			.then(() => {
+				particlesReady = true;
+			})
+			.catch((error: unknown) => {
+				console.error('Failed to initialize tsParticles', error);
+			});
+	});
 </script>
-<Particles class={classNames("inset-0 bg-black bg-opacity-20", className)} options={particlesConfig} {particlesInit} />
+
+{#if particlesReady}
+	<Particles
+		class={classNames('inset-0 bg-black bg-opacity-20', className)}
+		options={particlesConfig}
+	/>
+{/if}
