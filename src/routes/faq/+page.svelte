@@ -4,7 +4,7 @@
 </script>
 
 <Meta title="FAQ" />
-<h1>WinterJam 2025 FAQ</h1>
+<h1>WinterJam 2026 FAQ</h1>
 
 <ol
 	class="text-justify md:child:text-xl child:text-lg child:rounded-lg child:bg-slate-950 child:bg-opacity-30 child:p-4"
@@ -80,7 +80,7 @@
 			Yes you must submit your project before the event deadline via the submissions form.<br />
 			(Your submission will only be counted if you are a member of the <ExternalLink href="/discord" class="underline">Discord community</ExternalLink>
 			where the event is hosted)<br />
-			<a class="font-bold underline hover:text-important focus:text-important" href="/jams/2025/submit">Click here to submit your project!</a>
+			<a class="font-bold underline hover:text-important focus:text-important" href="/jams/2026/submit">Click here to submit your project!</a>
 		</span>
 	</li>
 	<li>

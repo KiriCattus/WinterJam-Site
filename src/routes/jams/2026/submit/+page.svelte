@@ -109,7 +109,7 @@
 				type="submit"
 				class="px-8 py-3 text-3xl font-bold rounded-lg bg-important font-blocky hover:text-blue-400 hover:bg-primary focus:bg-primary focus:text-blue-400"
 			>
-				Submit
+				Submit Project
 			</button>
 		</div>
 	</form>
