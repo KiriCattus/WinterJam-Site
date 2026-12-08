@@ -19,7 +19,6 @@
 	<NavHamburger />
 	<NavUl
 		bind:activeUrl
-		ulClass="flex flex-col p-4 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:text-sm md:font-medium bg-black/40 md:bg-transparent"
 		activeClass={classNames(textClasses, 'underline')}
 		nonActiveClass={textClasses}
 	>

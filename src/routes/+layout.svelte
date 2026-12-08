@@ -7,7 +7,6 @@
 	import { page } from '$app/stores';
 	import SnowParticles from '$components/fx/SnowParticles.svelte';
 	import Navbar from '$components/Navbar.svelte';
-	import ExternalLink from '$components/ExternalLink.svelte';
 	import { CURRENT_JAM, isWindowOpen, nextWindowBoundary } from '$lib/jamSchedule';
 
 	$: activeUrl = $page.url.pathname;
@@ -88,8 +87,10 @@
 					</DropdownItem>
 				{/each}
 			</Dropdown>
-			<ExternalLink class="text-xl font-bold text-primary" href="/discord" noIcon>Discord</ExternalLink>
-			<ExternalLink class="text-xl font-bold text-primary" href="https://bsky.app/profile/tophatcat.dev" noIcon>Bluesky</ExternalLink>
+			<NavLi href="/discord" target="_blank" rel="noopener noreferrer">Discord</NavLi>
+			<NavLi href="https://bsky.app/profile/tophatcat.dev" target="_blank" rel="noopener noreferrer">
+				Bluesky
+			</NavLi>
 		</Navbar>
 		<main class="w-11/12 mx-auto lg:w-3/4">
 			<slot />
