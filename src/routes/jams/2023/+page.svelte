@@ -47,7 +47,7 @@
 <section id="intro">
 	<div class="bg-blue-400 text-blue-50 rounded-lg p-5 flex flex-row w-11/12 lg:w-4/6 m-auto items-center">
 		<InfoCircleOutline class="w-16 h-16 mr-5 text-blue-100" />
-		<p class="text-center text-xl font-blocky">
+		<p class="text-center text-base font-blocky">
 			WinterJam 2023 is now over! Thank you all for participating!
 		</p>
 	</div>
