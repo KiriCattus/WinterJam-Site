@@ -62,10 +62,9 @@
 <section id="intro">
 	<div class="bg-blue-400 text-blue-50 rounded-lg p-5 flex flex-row w-11/12 lg:w-4/6 m-auto items-center">
 		<InfoCircleOutline class="w-16 h-16 mr-5 text-blue-100" />
-		<p class="text-justify inline-block">
+		<p class="text-center text-xl font-blocky">
 			WinterJam 2022 is now over! Thank you all for participating and thank you to the sponsors for
-			so graciously giving out the prizes this year! It&apos;s been wonderful to see the wild and
-			cool creations you&apos;ve all created and submitted for WinterJam 2022 :D
+			so graciously giving out the prizes this year!
 		</p>
 	</div>
 </section>
