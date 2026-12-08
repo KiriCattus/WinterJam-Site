@@ -62,7 +62,7 @@
 		</a>
 		<hr class="mx-auto h-px my-8 bg-gray-200 border-0 dark:bg-gray-70 w-9/12" />
 		<div class="self-start">
-			<h4>ℹ Notice: Work on world generation first!</h4>
+			<h4>Notice: Work on world generation first!</h4>
 			<span>
 				For mods that intend on including world generation, we STRONGLY recommend you work on that
 				first (or as soon as possible) so that it can be tested and generated when we set up the

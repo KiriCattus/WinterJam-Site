@@ -21,8 +21,8 @@ export const actions = {
 	default: async (event) => {
 		const now = new Date();
 
-		const submissionWindowOpenDate = new Date('2026-12-20T05:00:00Z');
-		const jamEndDate = new Date('2027-01-10T05:00:00Z');
+		const submissionWindowOpenDate = new Date('2026-12-20T00:00:00Z');
+		const jamEndDate = new Date('2027-01-10T00:00:00Z');
 
 		if (now < submissionWindowOpenDate) {
 			throw error(401, 'The submissions window has not opened yet. Please wait until December 20th, 2026 to submit your mod.');
