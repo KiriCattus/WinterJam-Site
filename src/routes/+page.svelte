@@ -5,24 +5,33 @@
 	import { Tooltip } from 'flowbite-svelte';
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
+	import { CURRENT_JAM, formatUtcDate } from '$lib/jamSchedule';
 
-	const jamStartDate = new Date('2026-12-12T00:00:00Z');
-	const jamEndDate = new Date('2027-01-10T00:00:00Z');
-	const now = new Date();
+	const jamStartDate = new Date(CURRENT_JAM.jam.start);
+	const jamEndDate = new Date(CURRENT_JAM.jam.end);
+	let now = Date.now();
 
-	const diff = jamStartDate.getTime() - now.getTime();
-	const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+	let diff = 0;
+	let days = 0;
+	let endDiff = 0;
+	let endDays = 0;
+	let jamStartDateLocal = '';
+	let jamEndDateLocal = '';
 
-	const endDiff = jamEndDate.getTime() - now.getTime();
-	const endDays = Math.floor(endDiff / (1000 * 60 * 60 * 24));
-
-	$: jamStartDateLocal = "";
-	$: jamEndDateLocal = "";
+	$: diff = jamStartDate.getTime() - now;
+	$: days = Math.floor(diff / (1000 * 60 * 60 * 24));
+	$: endDiff = jamEndDate.getTime() - now;
+	$: endDays = Math.floor(endDiff / (1000 * 60 * 60 * 24));
 
 	onMount(() => {
 		jamStartDateLocal = jamStartDate.toLocaleString();
 		jamEndDateLocal = jamEndDate.toLocaleString();
+		const timer = window.setInterval(() => (now = Date.now()), 1000);
+		return () => window.clearInterval(timer);
 	});
+
+	const submissionStartLabel = formatUtcDate(CURRENT_JAM.submissions.start);
+	const submissionEndLabel = formatUtcDate(CURRENT_JAM.submissions.end);
 
 	export let data: PageData;
 </script>
@@ -38,24 +47,23 @@
 	id="timers"
 	class="flex flex-col items-center w-full gap-4 p-5 m-auto mb-8 align-middle bg-black md:w-10/12 lg:w-3/4 rounded-xl bg-opacity-30"
 >
-	<!-- TODO make this work reactively -->
 	{#if diff > 0}
-		<Countdown date={jamStartDate} class="m-auto" />
+		<Countdown date={jamStartDate} {now} class="m-auto" />
 		<p class="m-0 text-2xl font-blocky">
-			WinterJam 2026 starts {days === 0 ? 'today' : `in ${days} ${days === 1 ? 'day' : 'days'}`}!
+			WinterJam {CURRENT_JAM.year} starts {days === 0 ? 'today' : `in ${days} ${days === 1 ? 'day' : 'days'}`}!
 		</p>
 	{:else if endDiff > 0}
-		<Countdown date={jamEndDate} class="m-auto" />
+		<Countdown date={jamEndDate} {now} class="m-auto" />
 		<p class="m-0 text-2xl font-blocky">
-			WinterJam 2025 ends {endDays === 0
+			WinterJam {CURRENT_JAM.year} ends {endDays === 0
 				? 'today'
 				: `in ${endDays} ${endDays === 1 ? 'day' : 'days'}`}!
 		</p>
 		<p class="text-2xl text-justify">
-			(The submissions window opens on December 20th 2026, and will close on January 10th 2027, please make sure to submit your projects before then ready for the pack and server to go live!)
+			(The submissions window opens on {submissionStartLabel} and closes on {submissionEndLabel}. Please submit your project before then so it can be ready for the pack and server!)
 		</p>
 	{:else}
-		<h1>WinterJam 2026 is now over! Come back next year to join us again!</h1>
+		<h1>WinterJam {CURRENT_JAM.year} is now over! Come back next year to join us again!</h1>
 	{/if}
 </section>
 <Tooltip>{diff > 0 ? jamStartDateLocal : jamEndDateLocal}</Tooltip>

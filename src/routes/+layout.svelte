@@ -1,4 +1,5 @@
 <script>
+	import { onMount } from 'svelte';
 	import { Footer, FooterIcon, NavLi, Dropdown, DropdownItem } from 'flowbite-svelte';
 	import { ChevronDownOutline, HeartSolid, GithubSolid, DiscordSolid, MoonSolid } from 'flowbite-svelte-icons';
 	import '@fontsource/press-start-2p';
@@ -7,19 +8,44 @@
 	import SnowParticles from '$components/fx/SnowParticles.svelte';
 	import Navbar from '$components/Navbar.svelte';
 	import ExternalLink from '$components/ExternalLink.svelte';
+	import { CURRENT_JAM, isWindowOpen, nextWindowBoundary } from '$lib/jamSchedule';
 
 	$: activeUrl = $page.url.pathname;
 
-	const years = ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018'];
-	const newsYears = ['2025', '2024', '2023'];
 	const currentYear = new Date().getFullYear();
-	const now = Date.now();
-	const jamInProgress =
-		now >= new Date('2026-12-12T00:00:00Z').getTime() &&
-		now < new Date('2027-01-10T00:00:00Z').getTime();
-	const submissionWindowOpen =
-		now >= new Date('2026-12-20T05:00:00Z').getTime() &&
-		now <= new Date('2027-01-10T05:00:00Z').getTime();
+	const years = Array.from({ length: CURRENT_JAM.year - 2018 + 1 }, (_, index) => String(CURRENT_JAM.year - index));
+	const newsYears = ['2025', '2024', '2023'];
+	const dropdownItemClass =
+		'text-center text-xl text-white transition-colors hover:bg-black hover:bg-opacity-40 hover:underline focus:bg-black focus:bg-opacity-40 focus:underline';
+	const activeDropdownItemClass = 'underline text-center text-xl text-white';
+	const visibilityWindows = [CURRENT_JAM.jam, CURRENT_JAM.submissions];
+	// setTimeout delays use a signed 32-bit millisecond limit.
+	const MAX_TIMEOUT_DELAY_MS = 2 ** 31 - 1;
+	let now = Date.now();
+	let jamInProgress = false;
+	let submissionWindowOpen = false;
+
+	$: jamInProgress = isWindowOpen(CURRENT_JAM.jam, now);
+	$: submissionWindowOpen = isWindowOpen(CURRENT_JAM.submissions, now);
+
+	onMount(() => {
+		let timer = 0;
+
+		function updateAtNextBoundary() {
+			now = Date.now();
+			const nextBoundary = nextWindowBoundary(visibilityWindows, now);
+
+			if (nextBoundary !== undefined) {
+				timer = window.setTimeout(
+					updateAtNextBoundary,
+					Math.min(nextBoundary - now, MAX_TIMEOUT_DELAY_MS)
+				);
+			}
+		}
+
+		updateAtNextBoundary();
+		return () => window.clearTimeout(timer);
+	});
 </script>
 
 <div class="h-full min-h-screen from-sky-500 bg-gradient-to-t to-sky-300 -z-10 pb-24">
@@ -32,29 +58,30 @@
 				<NavLi href="/faq">FAQ</NavLi>
 			{/if}
 			{#if submissionWindowOpen}
-				<NavLi href="/jams/2026/submit">Submit a Project</NavLi>
+				<NavLi href="/jams/submit">Submit a Project</NavLi>
 			{/if}
 			<NavLi class="cursor-pointer">
 				News<ChevronDownOutline class="inline w-3 h-3 ml-2 text-primary-800 dark:text-white" />
 			</NavLi>
-			<Dropdown class="pt-2 rounded-md bg-slate-700 w-44" rounded color="primary" {activeUrl}>
-				{#each newsYears as nYear}
+			<Dropdown class="p-2 rounded-md bg-black bg-opacity-30 w-44" rounded color="none" shadow={false} {activeUrl}>
+				{#each newsYears as year}
 					<DropdownItem
-						defaultClass="text-center text-xl text-primary hover:text-important hover:underline focus:text-important focus:underline"
-						activeClass="underline text-center text-xl text-primary hover:text-important focus:text-important"
-						href={`/news/${nYear}`}>
-						{nYear} News
+						defaultClass={dropdownItemClass}
+						activeClass={activeDropdownItemClass}
+						href={`/news/${year}`}
+					>
+						{year} News
 					</DropdownItem>
 				{/each}
 			</Dropdown>
 			<NavLi class="cursor-pointer">
 				Jams<ChevronDownOutline class="inline w-3 h-3 ml-2 text-primary-800 dark:text-white" />
 			</NavLi>
-			<Dropdown class="pt-2 rounded-md bg-slate-700 w-44" rounded color="primary" {activeUrl}>
+			<Dropdown class="p-2 rounded-md bg-black bg-opacity-30 w-44" rounded color="none" shadow={false} {activeUrl}>
 				{#each years as year}
 					<DropdownItem
-						defaultClass="text-center text-xl text-primary hover:text-important hover:underline focus:text-important focus:underline"
-						activeClass="underline text-center text-xl text-primary hover:text-important focus:text-important"
+						defaultClass={dropdownItemClass}
+						activeClass={activeDropdownItemClass}
 						href={`/jams/${year}`}
 					>
 						WinterJam {year}

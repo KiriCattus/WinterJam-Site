@@ -1,15 +1,13 @@
 <script lang="ts">
-	import { onMount } from "svelte";
     import classNames from "classnames";
 
 	export let date: Date;
+	export let now = Date.now();
 
     let className: string | undefined = undefined;
     export { className as class };
 
-	const now = new Date();
-
-	$: diff = date.getTime() - now.getTime();
+	$: diff = date.getTime() - now;
 
 	$: days = Math.floor(diff / (1000 * 60 * 60 * 24));
 
@@ -18,13 +16,6 @@
 	$: minutes = Math.floor((diff / (1000 * 60)) % 60);
 
 	$: seconds = Math.floor((diff / 1000) % 60);
-
-    onMount(() => {
-        setInterval(() => {
-            const now = new Date();
-            diff = date.getTime() - now.getTime();
-        }, 1000);
-    });
 </script>
 
 <div class={classNames("grid grid-flow-col gap-5 text-center auto-cols-max", className)}>

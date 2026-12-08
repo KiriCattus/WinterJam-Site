@@ -80,7 +80,7 @@
 			Yes you must submit your project before the event deadline via the submissions form.<br />
 			(Your submission will only be counted if you are a member of the <ExternalLink href="/discord" class="underline">Discord community</ExternalLink>
 			where the event is hosted)<br />
-			<a class="font-bold underline hover:text-important focus:text-important" href="/jams/2026/submit">Click here to submit your project!</a>
+			<a class="font-bold underline hover:text-important focus:text-important" href="/jams/submit">Click here to submit your project!</a>
 		</span>
 	</li>
 	<li>
