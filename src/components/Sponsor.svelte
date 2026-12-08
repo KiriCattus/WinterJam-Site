@@ -15,7 +15,7 @@
 	{rel}
 	title={name}
 	class={classNames(
-		'bg-black bg-opacity-30 text-white rounded-lg divide-gray-200 flex max-w-sm md:max-w-xl hover:bg-gray-100 dark:hover:bg-gray-700 mb-4 flex-col p-6 gap-2',
+		'bg-black bg-opacity-30 text-white rounded-lg divide-gray-200 flex max-w-sm md:max-w-xl mb-4 flex-col p-6 gap-2 transition-transform transition-colors duration-150 ease-out hover:scale-[1.02] hover:bg-opacity-40 focus-visible:scale-[1.02] focus-visible:bg-opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
 		reverse ? 'md:flex-row-reverse' : 'md:flex-row'
 	)}
 >

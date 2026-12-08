@@ -18,7 +18,7 @@
 	target="_blank"
 	rel="noopener noreferrer"
 	title={mod.name}
-	class="flex flex-col items-center max-w-sm gap-2 p-6 mb-4 text-white bg-black bg-opacity-30 divide-gray-200 rounded-lg md:max-w-xl hover:bg-gray-100 dark:hover:bg-gray-700 md:flex-row"
+	class="flex flex-col items-center max-w-sm gap-2 p-6 mb-4 text-white bg-black bg-opacity-30 divide-gray-200 rounded-lg transition-transform transition-colors duration-150 ease-out hover:scale-[1.02] hover:bg-opacity-40 focus-visible:scale-[1.02] focus-visible:bg-opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 md:max-w-xl md:flex-row"
 >
 	<div class="relative flex items-center">
 		<img
