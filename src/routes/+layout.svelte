@@ -63,7 +63,7 @@
 			<NavLi class="cursor-pointer">
 				News<ChevronDownOutline class="inline w-3 h-3 ml-2 text-primary-800 dark:text-white" />
 			</NavLi>
-			<Dropdown class="p-2 rounded-md bg-black bg-opacity-30 w-44" rounded color="none" shadow={false} {activeUrl}>
+			<Dropdown class="p-2 rounded-md bg-black/80 w-44" rounded color="none" shadow={false} {activeUrl}>
 				{#each newsYears as year}
 					<DropdownItem
 						defaultClass={dropdownItemClass}
@@ -77,7 +77,7 @@
 			<NavLi class="cursor-pointer">
 				Jams<ChevronDownOutline class="inline w-3 h-3 ml-2 text-primary-800 dark:text-white" />
 			</NavLi>
-			<Dropdown class="p-2 rounded-md bg-black bg-opacity-30 w-44" rounded color="none" shadow={false} {activeUrl}>
+			<Dropdown class="p-2 rounded-md bg-black/80 w-44" rounded color="none" shadow={false} {activeUrl}>
 				{#each years as year}
 					<DropdownItem
 						defaultClass={dropdownItemClass}
@@ -88,8 +88,8 @@
 					</DropdownItem>
 				{/each}
 			</Dropdown>
-			<ExternalLink class="text-xl" href="/discord" noIcon>Discord</ExternalLink>
-			<ExternalLink class="text-xl" href="https://bsky.app/profile/tophatcat.dev" noIcon>Bluesky</ExternalLink>
+			<ExternalLink class="text-xl font-bold text-primary" href="/discord" noIcon>Discord</ExternalLink>
+			<ExternalLink class="text-xl font-bold text-primary" href="https://bsky.app/profile/tophatcat.dev" noIcon>Bluesky</ExternalLink>
 		</Navbar>
 		<main class="w-11/12 mx-auto lg:w-3/4">
 			<slot />
