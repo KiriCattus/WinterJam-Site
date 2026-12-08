@@ -13,6 +13,13 @@
 	const years = ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018'];
 	const newsYears = ['2025', '2024', '2023'];
 	const currentYear = new Date().getFullYear();
+	const now = Date.now();
+	const jamInProgress =
+		now >= new Date('2026-12-12T00:00:00Z').getTime() &&
+		now < new Date('2027-01-10T00:00:00Z').getTime();
+	const submissionWindowOpen =
+		now >= new Date('2026-12-20T05:00:00Z').getTime() &&
+		now <= new Date('2027-01-10T05:00:00Z').getTime();
 </script>
 
 <div class="h-full min-h-screen from-sky-500 bg-gradient-to-t to-sky-300 -z-10 pb-24">
@@ -20,9 +27,13 @@
 	<div class="container relative mx-auto">
 		<Navbar {activeUrl}>
 			<NavLi href="/">Home</NavLi>
-			<NavLi href="/rules">Rules</NavLi>
-			<NavLi href="/faq">FAQ</NavLi>
-			<NavLi href="/jams/2026/submit">Submit a Project</NavLi>
+			{#if jamInProgress}
+				<NavLi href="/rules">Rules</NavLi>
+				<NavLi href="/faq">FAQ</NavLi>
+			{/if}
+			{#if submissionWindowOpen}
+				<NavLi href="/jams/2026/submit">Submit a Project</NavLi>
+			{/if}
 			<NavLi class="cursor-pointer">
 				News<ChevronDownOutline class="inline w-3 h-3 ml-2 text-primary-800 dark:text-white" />
 			</NavLi>
