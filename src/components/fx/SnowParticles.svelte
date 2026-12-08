@@ -29,16 +29,6 @@
 		},
 		fpsLimit: 60,
 		particles: {
-			attract: animate
-				? {
-						enable: true,
-						distance: 500,
-						rotate: {
-							x: 600,
-							y: 1200
-						}
-				  }
-				: undefined,
 			links: {
 				color: {
 					value: '#ffffff'
