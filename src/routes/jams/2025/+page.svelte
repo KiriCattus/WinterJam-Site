@@ -56,7 +56,7 @@
 	<div class="bg-blue-400 text-blue-50 rounded-lg p-5 flex flex-row w-11/12 lg:w-4/6 m-auto items-center">
 		<InfoCircleOutline class="w-16 h-16 mr-5 text-blue-100" />
 		<div class="min-w-0 flex-1">
-			<h2 class="mb-2">WinterJam 2025 has ended. Thank you all for participating!</h2>
+			<p class="m-0 text-center text-xl font-blocky">WinterJam 2025 has ended. Thank you all for participating!</p>
 			<p class="m-0 text-center text-xl font-blocky">
 				There were a total of {data.mods.length} projects submitted this time!
 			</p>
