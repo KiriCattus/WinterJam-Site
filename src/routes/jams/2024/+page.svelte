@@ -52,23 +52,13 @@
 	export let data: PageData;
 </script>
 
-<section id="info" class="mt-12 w-5/6">
-	<div class="p-5 bg-black bg-opacity-30 rounded-xl flex place-items-center flex-col">
-		<!-- <h2>Submissions</h2>
-		<a href="submit" class="underline hover:text-important focus:text-important">
-			Click here to submit your project!
-		</a>
-		<hr class="mx-auto h-px my-8 bg-gray-200 border-0 dark:bg-gray-70 w-9/12" />
-		<div class="self-start">
-			<h4>ℹ Notice: Work on world generation first!</h4>
-			<span>
-				For mods that intend on including world generation, we STRONGLY recommend you work on that
-				first (or as soon as possible) so that it can be tested and generated when we set up the
-				server and pack. The remainder of content can be added later on if required.
-			</span>
-		</div> -->
-		<h2>WinterJam 2024 has ended.</h2>
-		<p>There were a total of {data.mods.length} projects submitted this time!</p>
+<section id="intro">
+	<div class="bg-blue-400 text-blue-50 rounded-lg p-5 flex flex-row w-11/12 lg:w-4/6 m-auto items-center">
+		<InfoCircleOutline class="w-16 h-16 mr-5 text-blue-100" />
+		<h2>WinterJam 2024 has ended. Thank you all for participating!</h2>
+		<p class="text-justify inline-block text-xl font-blocky">
+			There were a total of {data.mods.length} projects submitted this time!
+		</p>
 	</div>
 </section>
 

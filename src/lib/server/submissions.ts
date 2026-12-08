@@ -24,6 +24,9 @@ async function getSubmissions(platform: App.Platform | undefined, year: number):
         const second = b.mod?.name || 'null';
         return first.localeCompare(second);
     });
+
+    if (submissions.length === 0) return submissions;
+
     await hydrateSubmissions(submissions);
     return submissions;
 }

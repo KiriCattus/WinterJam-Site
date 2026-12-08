@@ -10,6 +10,7 @@
 	import ModEntry from '$components/ModEntry.svelte';
 	import type { PageData } from './$types';
 	import { InfoCircleOutline } from 'flowbite-svelte-icons';
+	import { CURRENT_JAM, isWindowOpen } from '$lib/jamSchedule';
 
 	const sponsors = [
 		{
@@ -50,17 +51,35 @@
 	];
 
 	export let data: PageData;
+	const now = Date.now();
+	const submissionWindowOpen = isWindowOpen(CURRENT_JAM.submissions, now);
+	const showJamNotice = isWindowOpen(CURRENT_JAM.jam, now);
 </script>
+
+{#if now >= CURRENT_JAM.jam.end}
+<section id="intro">
+	<div class="bg-blue-400 text-blue-50 rounded-lg p-5 flex flex-row w-11/12 lg:w-4/6 m-auto items-center">
+		<InfoCircleOutline class="w-16 h-16 mr-5 text-blue-100" />
+		<h2>WinterJam 2026 has ended. Thank you all for participating!</h2>
+		<p class="text-justify inline-block text-xl font-blocky">
+			There were a total of {data.mods.length} projects submitted this time!
+		</p>
+	</div>
+</section>
+{/if}
 
 <section id="info" class="mt-12 w-5/6">
 	<div class="p-5 bg-black bg-opacity-30 rounded-xl flex place-items-center flex-col">
 		<h2>Submissions</h2>
 		<h4>The submissions window opens on the 20th of December! Please check back then!</h4>
 		
-		<!-- <a href="submit" class="underline hover:text-important focus:text-important">
-			Click here to submit your project!
-		</a> -->
+		{#if submissionWindowOpen}
+			<a href="/jams/submit" class="underline hover:text-important focus:text-important">
+				Click here to submit your project!
+			</a>
+		{/if}
 		<hr class="mx-auto h-px my-8 bg-gray-200 border-0 dark:bg-gray-70 w-9/12" />
+		{#if showJamNotice}
 		<div class="self-start">
 			<h4>Notice: Work on world generation first!</h4>
 			<span>
@@ -69,22 +88,23 @@
 				server and pack. The remainder of content can be added later on if required.
 			</span>
 		</div>
-		
-		<!-- <h2>WinterJam 2026 has ended.</h2>
-		<p>There were a total of {data.mods.length} projects submitted this time!</p>
-		<p>The server will remain online for 2 months after the jam ends so you can keep playing!</p> -->
+		{/if}
 	</div>
 </section>
 
 <section id="entries">
 	<h2>Entries</h2>
-	<ul class="flex flex-col items-center justify-center w-full m-auto mt-8">
-	  {#each data.mods as mod}
-		  <li class="min-h-max">
-			  <ModEntry data={mod} />
-		  </li>
-	  {/each}
-	</ul>
+	{#if data.mods.length > 0}
+		<ul class="flex flex-col items-center justify-center w-full m-auto mt-8">
+			{#each data.mods as mod}
+				<li class="min-h-max">
+					<ModEntry data={mod} />
+				</li>
+			{/each}
+		</ul>
+	{:else}
+		<p class="text-center">No submissions have been made yet. Check back soon!</p>
+	{/if}
 </section>
 
 <section id="sponsors" class="text-center">
