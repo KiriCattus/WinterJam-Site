@@ -1,10 +1,8 @@
 <script lang="ts">
 	import Countdown from '$components/Countdown.svelte';
-	import ExternalLink from '$components/ExternalLink.svelte';
 	import Meta from '$components/Meta.svelte';
 	import { Tooltip } from 'flowbite-svelte';
 	import { onMount } from 'svelte';
-	import type { PageData } from './$types';
 	import { CURRENT_JAM, formatUtcDate } from '$lib/jamSchedule';
 
 	const jamStartDate = new Date(CURRENT_JAM.jam.start);
@@ -32,8 +30,6 @@
 
 	const submissionStartLabel = formatUtcDate(CURRENT_JAM.submissions.start);
 	const submissionEndLabel = formatUtcDate(CURRENT_JAM.submissions.end);
-
-	export let data: PageData;
 </script>
 
 <Meta title="Home" />

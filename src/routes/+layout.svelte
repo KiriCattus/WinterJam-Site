@@ -1,12 +1,14 @@
 <script>
 	import { onMount } from 'svelte';
 	import { Footer, FooterIcon, NavLi, Dropdown, DropdownItem } from 'flowbite-svelte';
-	import { ChevronDownOutline, HeartSolid, GithubSolid, DiscordSolid, MoonSolid } from 'flowbite-svelte-icons';
+	import { ChevronDownOutline, GithubSolid, DiscordSolid, MoonSolid } from 'flowbite-svelte-icons';
 	import '@fontsource/press-start-2p';
 	import '../app.postcss';
 	import { page } from '$app/stores';
 	import SnowParticles from '$components/fx/SnowParticles.svelte';
 	import Navbar from '$components/Navbar.svelte';
+	import ThemeShell from '$components/ThemeShell.svelte';
+	import ThemeToggle from '$components/ThemeToggle.svelte';
 	import { CURRENT_JAM, isWindowOpen, nextWindowBoundary } from '$lib/jamSchedule';
 
 	$: activeUrl = $page.url.pathname;
@@ -30,24 +32,25 @@
 	onMount(() => {
 		let timer = 0;
 
-		function updateAtNextBoundary() {
+		function updateJamWindows() {
 			now = Date.now();
 			const nextBoundary = nextWindowBoundary(visibilityWindows, now);
 
 			if (nextBoundary !== undefined) {
 				timer = window.setTimeout(
-					updateAtNextBoundary,
+					updateJamWindows,
 					Math.min(nextBoundary - now, MAX_TIMEOUT_DELAY_MS)
 				);
 			}
 		}
 
-		updateAtNextBoundary();
+		updateJamWindows();
 		return () => window.clearTimeout(timer);
 	});
 </script>
 
-<div class="h-full min-h-screen from-sky-500 bg-gradient-to-t to-sky-300 -z-10 pb-24">
+
+<ThemeShell let:themeMode let:toggleTheme>
 	<SnowParticles class="fixed md:block" />
 	<div class="container relative mx-auto">
 		<Navbar {activeUrl}>
@@ -98,7 +101,9 @@
 		<Footer class="p-5 bg-black bg-opacity-30 rounded-xl">
 			<div class="sm:flex sm:items-center sm:justify-between">
 				<p class="mb-2 text-lg">
-					Made with <HeartSolid class="inline-block w-5 h-5 text-green-600 mb-1" /> by the WinterJam Team.
+					Made with
+					<ThemeToggle {themeMode} on:toggle={toggleTheme} />
+					by the WinterJam Team.
 				</p>
 				<p class="mb-2 text-lg">
 					&copy; 2018 - {currentYear} WinterJam - All rights reserved
@@ -117,4 +122,4 @@
 			</div>
 		</Footer>
 	</div>
-</div>
+</ThemeShell>

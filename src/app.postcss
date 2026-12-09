@@ -3,6 +3,17 @@
 @tailwind components;
 @tailwind utilities;
 
+.winter-site {
+	--winter-background-start: #0ea5e9;
+	--winter-background-end: #7dd3fc;
+	background-image: linear-gradient(to top, var(--winter-background-start), var(--winter-background-end));
+}
+
+.winter-site.night-theme {
+	--winter-background-start: #071426;
+	--winter-background-end: #173451;
+}
+
 h1 {
 	@apply md:text-4xl text-2xl text-center mb-3 font-bold font-blocky;
 }
