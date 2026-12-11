@@ -12,11 +12,11 @@
 <ol class="text-justify md:child:text-xl child:text-lg child:rounded-lg child:bg-slate-950 child:bg-opacity-30 child:p-4">
     <li>
         <h4>
-            1. Submissions must only be created between December 10th until January 7st UTC.
+            1. Submissions must only be created between December 12th until January 10th UTC.
         </h4>
         <span>
             You may think about and plan your project ahead of time but all code, datapacks and resources (including textures, sounds, models and animations) must be made during the specified time window.<br>
-            While the submissions window is between the 20th of December until the 7th of January, submissions can still be updated in the pack after that.
+            While the submissions window is between the 20th of December until the 10th of January, submissions can still be updated in the pack after that.
         </span>
         <div class="m-auto mt-2 md:w-4/5">
             <Alert color="blue">
@@ -71,7 +71,7 @@
         </h4>
         <span>
             This allow for tracking of work done so we know you have not cheated and started before the permitted time
-            or used forbidden tools such as MCreator or AI tools, this also makes it easier for others in your team or otherwise to contribute to your project.<br>
+            or used forbidden tools such as MCreator or AI, this also makes it easier for others in your team or otherwise to contribute to your project.<br>
             Licenses can always be decided on for code and assets at a later date if needed.
         </span>
     </li>
@@ -94,7 +94,7 @@
             <Alert color="blue">
                 <span class="font-medium">
                     <InfoCircleSolid class="inline w-6 h-6 mb-1 mr-1" />
-                    Uploading to Modrinth is fine but please be aware we require CurseForge uploads for the pack as not all older submissions are on Modrinth.
+                    Uploading to Modrinth is fine but please be aware we require CurseForge uploads for the pack.
                 </span>
             </Alert>
             </div>
@@ -102,10 +102,10 @@
     </li>
     <li>
         <h4>
-            9. Submissions should be compatible with Minecraft 1.21.11 and the NeoForge mod loader.
+            9. Submissions should be compatible with Minecraft 26.1 and the NeoForge mod loader.
         </h4>
         <span>
-            This is not a hard requirement. Other versions and/or loaders are accepted, but to be included in the pack and server, your mod must be compatible with Minecraft 1.21.11 and NeoForge 21.11.0-beta-&gt;.<br>
+            This is not a hard requirement. Other versions and/or loaders are accepted, but to be included in the pack and server, your mod must be compatible with Minecraft 26.1 and NeoForge 26.1.0-&gt;.<br>
             If you develop mods on another loader, we suggest you use <ExternalLink href="https://github.com/jaredlll08/MultiLoader-Template" class="underline" target="_self">MultiLoader-Template</ExternalLink> to be able to submit your project to be used in the modpack.
         </span>
     </li>
