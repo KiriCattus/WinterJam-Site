@@ -94,7 +94,7 @@
             <Alert color="blue">
                 <span class="font-medium">
                     <InfoCircleSolid class="inline w-6 h-6 mb-1 mr-1" />
-                    Uploading to Modrinth is fine but please be aware we require CurseForge uploads for the pack.
+                    Only submissions that are on CurseForge will be eligible for the CurseForge goodies pack.
                 </span>
             </Alert>
             </div>
