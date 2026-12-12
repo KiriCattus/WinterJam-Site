@@ -16,13 +16,13 @@
 	function handleToggle() {
 		dispatch('toggle');
 		showModePopup = true;
-		window.clearTimeout(popupTimer);
-		popupTimer = window.setTimeout(() => {
+		clearTimeout(popupTimer);
+		popupTimer = setTimeout(() => {
 			showModePopup = false;
 		}, 1400);
 	}
 
-	onDestroy(() => window.clearTimeout(popupTimer));
+	onDestroy(() => clearTimeout(popupTimer));
 </script>
 
 <button
