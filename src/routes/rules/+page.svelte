@@ -80,7 +80,7 @@
     </li>
     <li>
         <h4>
-            No LLMs or other "create the mod for me" tools
+            No generative AI, LLMs or other "create the mod for me" tools
         </h4>
         <span>
             In its current form, there is no ethical consumption of generative AI. <strong class="underline">Therefore we have decided to ban it from this event.</strong><br>
@@ -90,7 +90,9 @@
             and we believe people should create their submissions themselves, not have an AI agent / chat bot, or other no-code tool (like ex. MCreator) do it for them.<br>
             <br>
             This rule concerns specifically AI-driven mod generators (creativemode.net, player.games, ...), interactive chatbots, (copilot, claude, codex, ...), multi-line text prediction, and autonomous ("agentic") AI, NOT single-line code completion built into your IDE, that may be powered by machine learning.
-            We recognize that we may not be able to reliably detect this, but we ask all our participants ot adhere to these ethics rules.
+            We recognize that we may not be able to reliably detect this, but we ask all our participants ot adhere to these ethics rules.<br>
+            <br>
+            AI-generated proejct pages, descriptions or assets are also <strong class="underline">not allowed</strong>.
         </span>
     </li>
     <li>
