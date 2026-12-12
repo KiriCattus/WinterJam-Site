@@ -33,9 +33,9 @@
             Submissions should fit with the broader themes of the jam.
         </h4>
         <span>
-            These themes include anything that is related to winter and the holidays closely surrounding the event.<br>
-            Christmas, New Year and The Solstice events for the Northern or Southern hemisphear are all during this period.<br>
-            Other holidays that are not mentioned here are also permitted but if you are unsure feel free to ask us.
+            These themes include anything that is related to winter and the holidays closely surrounding the event.
+            Christmas, New Year and The Solstice events for the Northern or Southern hemisphear are all during this period.
+            Other holidays that are not mentioned here are also permitted. If you are unsure feel free to ask us on discord.
         </span>
     </li>
     <li>
@@ -49,12 +49,14 @@
     </li>
     <li>
         <h4>
-            Third party dependencies such as libraries, frameworks, API's and other mods are allowed. (This does not include MCreator/AI tools)
+            Third party dependencies such as libraries, frameworks, APIs and other mods are allowed.
         </h4>
         <span>
-            However you are responsible for any issues that may occur and should fix them or report them to the respective developers.<br>
-            You are also required to disclose all required dependencies while submitting your project including those that are built in.<br>
-            (Your own libraries, API's etc. do not have to be made during the event)
+            You may depend on any existing mod/library that was created prior to the event, provided that your mod still adds new content on top of that.
+            However, you are responsible for any issues that may occur and should fix them or report them to the respective developers.
+            <br>
+            You are also required to disclose all required dependencies while submitting your project including those that are built-in.
+            (Your own libraries, APIs etc. do not have to be made during the event)
         </span>
     </li>
     <li>
@@ -67,12 +69,28 @@
     </li>
     <li>
         <h4>
-            Submissions must have their source code visible on a public repository. (GitHub, GitLab, etc.)
+            Submissions must have their source code visible on a public repository. (GitHub, Codeberg, GitLab, etc.)
         </h4>
         <span>
-            This allow for tracking of work done so we know you have not cheated and started before the permitted time
-            or used forbidden tools such as MCreator or AI, this also makes it easier for others in your team or otherwise to contribute to your project.<br>
-            Licenses can always be decided on for code and assets at a later date if needed.
+            Please upload your mod's source code to a public git repository, with a verifiable commit history.
+            Your code does not need to be published under an open source license, having it visible-source all-rights-reserved is fine.
+            <br>
+            We will be verifying submitted mod jars against their respective source code repository.
+        </span>
+    </li>
+    <li>
+        <h4>
+            No LLMs or other "create the mod for me" tools
+        </h4>
+        <span>
+            In its current form, there is no ethical consumption of generative AI. <strong class="underline">Therefore we have decided to ban it from this event.</strong><br>
+            If you do not agree with this stance, that is okay, there are plenty of other mod jams you can participate in.<br>
+            <br>
+            Further, Winterjam is an event to celebrate modding and hone your programming skills,
+            and we believe people should create their submissions themselves, not have an AI agent / chat bot, or other no-code tool (like ex. MCreator) do it for them.<br>
+            <br>
+            This rule concerns specifically AI-driven mod generators (creativemode.net, player.games, ...), interactive chatbots, (copilot, claude, codex, ...), multi-line text prediction, and autonomous ("agentic") AI, NOT single-line code completion built into your IDE, that may be powered by machine learning.
+            We recognize that we may not be able to reliably detect this, but we ask all our participants ot adhere to these ethics rules.
         </span>
     </li>
     <li>
@@ -80,7 +98,8 @@
             Past submissions are permitted.
         </h4>
         <span>
-            You are allowed to resubmit past projects that have been updated; however, while they are permitted, they won't receive the same promotion or showcasing as new submissions.
+            You are allowed to resubmit past projects that have been updated; however, while they are permitted, they won't receive the same promotion or showcasing as new submissions.<br>
+            If a new submission conflicts or crashes with a resubmitted old one, the newer one takes priority.
         </span>
     </li>
     <li>
