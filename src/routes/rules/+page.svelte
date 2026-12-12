@@ -9,10 +9,10 @@
 <Meta title="Rules" />
 <h1>WinterJam 2026 Rules</h1>
 
-<ol class="text-justify md:child:text-xl child:text-lg child:rounded-lg child:bg-slate-950 child:bg-opacity-30 child:p-4">
+<ol class="text-justify md:child:text-xl child:text-lg child:rounded-lg child:bg-slate-950 child:bg-opacity-30 child:p-4 list-decimal list-inside [&>li>h4]:inline [&>li>h4]:text-2xl [&>li::marker]:text-2xl [&>li::marker]:font-bold [&>li>span]:block">
     <li>
         <h4>
-            1. Submissions must only be created between December 12th until January 10th UTC.
+            Submissions must only be created between December 12th until January 10th UTC.
         </h4>
         <span>
             You may think about and plan your project ahead of time but all code, datapacks and resources (including textures, sounds, models and animations) must be made during the specified time window.<br>
@@ -30,7 +30,7 @@
     </li>
     <li>
         <h4>
-            2. Submissions should fit with the broader themes of the jam.
+            Submissions should fit with the broader themes of the jam.
         </h4>
         <span>
             These themes include anything that is related to winter and the holidays closely surrounding the event.<br>
@@ -40,7 +40,7 @@
     </li>
     <li>
         <h4>
-            3. Submissions must load on clients and dedicated servers without crashing the game.
+            Submissions must load on clients and dedicated servers without crashing the game.
         </h4>
         <span>
             Targeting only one of these environments is fine as long as loading in an unsupported environment does not crash or cause the game
@@ -49,7 +49,7 @@
     </li>
     <li>
         <h4>
-            4. Third party dependencies such as libraries, frameworks, API's and other mods are allowed. (This does not include MCreator/AI tools)
+            Third party dependencies such as libraries, frameworks, API's and other mods are allowed. (This does not include MCreator/AI tools)
         </h4>
         <span>
             However you are responsible for any issues that may occur and should fix them or report them to the respective developers.<br>
@@ -59,7 +59,7 @@
     </li>
     <li>
         <h4>
-            5. Submissions must not contain malicious code or act in bad faith.
+            Submissions must not contain malicious code or act in bad faith.
         </h4>
         <span>
             For example, crashing the game, making the game unplayable, or harmfully tampering with other submissions are not allowed.
@@ -67,7 +67,7 @@
     </li>
     <li>
         <h4>
-            6. Submissions must have their source code visible on a public repository. (GitHub, GitLab, etc.)
+            Submissions must have their source code visible on a public repository. (GitHub, GitLab, etc.)
         </h4>
         <span>
             This allow for tracking of work done so we know you have not cheated and started before the permitted time
@@ -77,7 +77,7 @@
     </li>
     <li>
         <h4>
-            7. Past submissions are permitted.
+            Past submissions are permitted.
         </h4>
         <span>
             You are allowed to resubmit past projects that have been updated; however, while they are permitted, they won't receive the same promotion or showcasing as new submissions.
@@ -85,7 +85,7 @@
     </li>
     <li>
         <h4>
-            8. Submissions must be uploaded to CurseForge or Modrinth before the submission deadline.
+            Submissions must be uploaded to CurseForge or Modrinth before the submission deadline.
         </h4>
         <span>
             They must also pass the respective platforms standard project review.<br>
@@ -102,7 +102,7 @@
     </li>
     <li>
         <h4>
-            9. Submissions should be compatible with Minecraft 26.4.x and the NeoForge mod loader.
+            Submissions should be compatible with Minecraft 26.4.x and the NeoForge mod loader.
         </h4>
         <span>
             If you develop mods on another loader, we suggest you use <ExternalLink href="https://github.com/jaredlll08/MultiLoader-Template" class="underline" target="_self">MultiLoader-Template</ExternalLink> to be able to submit your project to be used in the modpack.
